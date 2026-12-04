@@ -57,3 +57,7 @@ Pulpit pokazuje aktualne stany w podziale na jednostki, wartość zapasów, aler
 Karta **Raporty** pozwala wybrać ostatnie 7 lub 30 dni, bieżący miesiąc albo własny zakres. Daty wpisuje się w formacie RRRR-MM-DD. Raport obejmuje obie daty w lokalnej strefie urządzenia. Wykres aktywności przedstawia liczbę ruchów w dniach z wpisami, a dla zakresów powyżej około dwóch miesięcy grupuje je miesięcznie. Wydania są porównywane osobno dla każdej jednostki. Wartość magazynu i rankingi wartości korzystają z aktualnych stanów i cen. Aplikacja nie przechowuje historycznej ceny operacji.
 
 **Eksport produktów** zapisuje bieżący katalog. **Eksport historii** uwzględnia wybrany zakres wraz z operacjami usuniętych produktów. Systemowe okno pozwala wskazać miejsce zapisu, a po udanym eksporcie można udostępnić dokument. Pliki mają kodowanie UTF-8 z BOM, separator średnik, przecinek dziesiętny i daty z przesunięciem strefy czasowej. W arkuszu warto importować kolumnę Kod jako tekst, aby zachować zera wiodące. Tekst mogący uruchomić formułę otrzymuje w CSV poprzedzający apostrof.
+
+## Konta i synchronizacja
+
+StockMate działa lokalnie bez konta. Ustawienia kont wymagają konfiguracji Firebase. Instrukcja konfiguracji, testów i obsługi konfliktów jest w [FIREBASE.md](FIREBASE.md).

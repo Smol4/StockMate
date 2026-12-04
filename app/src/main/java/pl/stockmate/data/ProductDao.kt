@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -16,6 +17,11 @@ interface ProductDao {
 
     @Query("SELECT * FROM products ORDER BY name COLLATE NOCASE, id")
     suspend fun exportProducts(): List<Product>
+
+    @Upsert suspend fun put(product: Product)
+
+    @Query("UPDATE products SET code = NULL WHERE code IS NOT NULL")
+    suspend fun clearCodes()
 
     @Insert
     suspend fun insert(product: Product): Long

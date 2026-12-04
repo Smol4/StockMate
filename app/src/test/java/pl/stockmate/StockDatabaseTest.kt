@@ -15,6 +15,7 @@ import pl.stockmate.data.ProductRepository
 import pl.stockmate.data.StockDatabase
 import pl.stockmate.data.migrateStock1To2
 import pl.stockmate.data.migrateStock2To3
+import pl.stockmate.data.migrateStock3To4
 import pl.stockmate.domain.DEFAULT_CATEGORY
 import pl.stockmate.domain.MeasureUnit
 import pl.stockmate.domain.ProductDraft
@@ -31,7 +32,7 @@ class StockDatabaseTest {
             old.version = 1
         }
         val database = Room.databaseBuilder(context, StockDatabase::class.java, file)
-            .addMigrations(migrateStock1To2, migrateStock2To3).build()
+            .addMigrations(migrateStock1To2, migrateStock2To3, migrateStock3To4).build()
         try {
             val repository = ProductRepository(database)
             val migrated = repository.products.first()

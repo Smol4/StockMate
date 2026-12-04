@@ -1,0 +1,154 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function statePath(uid) {
+      return /databases/$(database)/documents/users/$(uid)/warehouse/state;
+    }
+
+    function eventPath(uid, id) {
+      return /databases/$(database)/documents/users/$(uid)/events/$(id);
+    }
+
+    function productPath(uid, key) {
+      return /databases/$(database)/documents/users/$(uid)/products/$(key);
+    }
+
+    function count(value) {
+      return value is int && value >= 0 && value <= 2147483647;
+    }
+
+    function optionalText(value, limit) {
+      return value == null || (value is string && value.size() <= limit);
+    }
+
+    function product(p) {
+      return p is map && p.keys().hasOnly([
+          'id', 'name', 'quantity', 'createdAt', 'description', 'code', 'category',
+          'unit', 'priceCents', 'minimum', 'modifiedAt'
+        ]) &&
+        p.id is int && p.id > 0 && p.name is string && p.name.size() > 0 &&
+        p.category is string && optionalText(p.description, 200000) &&
+        (p.code == null || (p.code is string && p.code.size() > 0 && p.code.size() <= 512)) &&
+        p.unit in ['Pieces', 'Kilograms', 'Liters', 'Meters'] &&
+        count(p.quantity) && count(p.minimum) && p.priceCents is int && p.priceCents >= 0 &&
+        p.createdAt is int && p.modifiedAt is int && p.modifiedAt >= p.createdAt;
+    }
+
+    function movement(m, p, before) {
+      return m is map && m.keys().hasOnly([
+          'id', 'productId', 'productName', 'unit', 'type', 'quantity', 'beforeQuantity',
+          'afterQuantity', 'occurredAt', 'note'
+        ]) &&
+        m.id is int && m.id > 0 && m.productId == p.id && m.productName == p.name &&
+        m.unit == p.unit && count(m.quantity) && m.quantity > 0 &&
+        m.beforeQuantity == before && m.afterQuantity == p.quantity &&
+        m.occurredAt is int && optionalText(m.note, 200000) &&
+        ((m.type == 'PZ' && m.afterQuantity == before + m.quantity) ||
+         (m.type == 'WZ' && m.afterQuantity == before - m.quantity));
+    }
+
+    function newEvent(uid, id) {
+      return id is string && id.matches('^[0-9a-f-]{36}$') &&
+        !exists(eventPath(uid, id)) && getAfter(statePath(uid)).data.lastEvent == id;
+    }
+
+    function creates(e, oldExists) {
+      return !oldExists && product(e.product) &&
+        ((e.product.quantity == 0 && e.movement == null) ||
+         (e.product.quantity > 0 && movement(e.movement, e.product, 0)));
+    }
+
+    function changesProduct(e, old) {
+      return old is map && (
+        (e.kind == 'Archive' && e.product == null && e.movement == null) ||
+        (product(e.product) && e.product.modifiedAt >= old.modifiedAt &&
+          ((e.kind == 'Edit' && e.movement == null &&
+            e.product.diff(old).affectedKeys().hasOnly(['name', 'description', 'code', 'category', 'priceCents', 'minimum', 'modifiedAt'])) ||
+           (e.kind == 'Move' && e.product.diff(old).affectedKeys().hasOnly(['quantity', 'modifiedAt']) &&
+            movement(e.movement, e.product, old.quantity))))
+      );
+    }
+
+    function validProductEvent(uid, id, e) {
+      let path = productPath(uid, e.productKey);
+      return e.productKey.matches('^p[0-9]+$') &&
+        e.productId is int && e.productId > 0 &&
+        e.products.size() == 0 && e.productKeys.size() == 0 && e.operations.size() == 0 &&
+        getAfter(path).data.event == id && getAfter(path).data.data == e.product &&
+        ((e.kind == 'Create' && e.product.id == e.productId && creates(e, exists(path))) ||
+         (e.kind in ['Edit', 'Move', 'Archive'] && get(path).data.data.id == e.productId &&
+          changesProduct(e, get(path).data.data)));
+    }
+
+    function validImport(e) {
+      return e.sequence == 1 && e.productId == 0 && e.productKey == '' &&
+        e.product == null && e.movement == null && e.products.size() <= 100 &&
+        e.productKeys.size() == e.products.size() && e.operations.size() <= 2000 &&
+        e.products.size() + e.operations.size() > 0;
+    }
+
+    function projection(uid, change, key) {
+      let e = getAfter(eventPath(uid, change.event)).data;
+      return change.keys().hasOnly(['event', 'data']) && newEvent(uid, change.event) &&
+        ((e.kind == 'Import' && resource == null && key in e.productKeys && product(change.data)) ||
+         (e.kind != 'Import' && e.productKey == key && e.product == change.data));
+    }
+
+    function claims(uid, c) {
+      let e = getAfter(eventPath(uid, c.event)).data;
+      return c.keys().hasOnly(['productKey', 'code', 'event']) &&
+        c.code is string && c.code.size() > 0 && c.code.size() <= 512 &&
+        newEvent(uid, c.event) &&
+        ((e.kind == 'Import' && resource == null && c.productKey in e.productKeys) ||
+         (e.kind in ['Create', 'Edit'] && e.productKey == c.productKey && e.product.code == c.code)) &&
+        (resource == null || resource.data.productKey == c.productKey);
+    }
+
+    function releases(uid, c) {
+      let id = getAfter(statePath(uid)).data.lastEvent;
+      let e = getAfter(eventPath(uid, id)).data;
+      return newEvent(uid, id) && e.productKey == c.productKey &&
+        (e.kind == 'Archive' || (e.kind == 'Edit' && e.product.code != c.code));
+    }
+
+    match /users/{uid}/warehouse/state {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid) &&
+        request.resource.data.keys().hasOnly(['sequence', 'lastEvent']) &&
+        request.resource.data.sequence is int &&
+        request.resource.data.sequence == (resource == null ? 1 : resource.data.sequence + 1) &&
+        newEvent(uid, request.resource.data.lastEvent) &&
+        getAfter(eventPath(uid, request.resource.data.lastEvent)).data.sequence == request.resource.data.sequence;
+    }
+
+    match /users/{uid}/events/{id} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && newEvent(uid, id) &&
+        request.resource.data.keys().hasOnly([
+          'sequence', 'kind', 'productId', 'productKey', 'product', 'movement',
+          'products', 'productKeys', 'operations'
+        ]) &&
+        request.resource.data.sequence is int &&
+        request.resource.data.sequence == getAfter(statePath(uid)).data.sequence &&
+        request.resource.data.products is list && request.resource.data.productKeys is list &&
+        request.resource.data.operations is list &&
+        (request.resource.data.kind == 'Import' ? validImport(request.resource.data) :
+          validProductEvent(uid, id, request.resource.data));
+    }
+
+    match /users/{uid}/products/{key} {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid) && projection(uid, request.resource.data, key);
+    }
+
+    match /users/{uid}/codes/{hash} {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid) && hash.matches('^[0-9a-f]{64}$') && claims(uid, request.resource.data);
+      allow delete: if owner(uid) && releases(uid, resource.data);
+    }
+  }
+}

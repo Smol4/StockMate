@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.RawQuery
+import androidx.room.Upsert
 import androidx.sqlite.db.SupportSQLiteQuery
 import kotlinx.coroutines.flow.Flow
 import pl.stockmate.domain.MovementCounts
@@ -22,6 +23,14 @@ interface MovementDao {
         FROM stock_movements WHERE occurredAt >= :start AND occurredAt < :end
     """)
     fun counts(start: Long, end: Long): Flow<MovementCounts>
+
+    @Upsert suspend fun put(movement: StockMovement)
+
+    @Query("DELETE FROM stock_movements WHERE id = :id")
+    suspend fun remove(id: Long)
+
+    @Query("UPDATE stock_movements SET liveProductId = :id WHERE productId = :id AND liveProductId IS NULL")
+    suspend fun relink(id: Long)
 
     @Insert
     suspend fun insert(movement: StockMovement)

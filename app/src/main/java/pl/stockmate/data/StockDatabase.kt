@@ -4,11 +4,16 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import pl.stockmate.sync.ConfirmedProduct
+import pl.stockmate.sync.PendingChange
+import pl.stockmate.sync.SyncCursor
+import pl.stockmate.sync.SyncDao
 
-@Database(entities = [Product::class, StockMovement::class], version = 3)
+@Database(entities = [Product::class, StockMovement::class, PendingChange::class, ConfirmedProduct::class, SyncCursor::class], version = 4)
 abstract class StockDatabase : RoomDatabase() {
     abstract fun products(): ProductDao
     abstract fun movements(): MovementDao
+    abstract fun sync(): SyncDao
 }
 
 val migrateStock1To2 = object : Migration(1, 2) {
@@ -42,5 +47,14 @@ val migrateStock2To3 = object : Migration(2, 3) {
         db.execSQL("CREATE INDEX index_stock_movements_productId_occurredAt_id ON stock_movements(productId, occurredAt, id)")
         db.execSQL("CREATE INDEX index_stock_movements_type_occurredAt_id ON stock_movements(type, occurredAt, id)")
         db.execSQL("CREATE INDEX index_stock_movements_productId_type_occurredAt_id ON stock_movements(productId, type, occurredAt, id)")
+    }
+}
+
+val migrateStock3To4 = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE sync_queue (orderId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, eventId TEXT NOT NULL, payload TEXT NOT NULL, conflict TEXT)")
+        db.execSQL("CREATE UNIQUE INDEX index_sync_queue_eventId ON sync_queue(eventId)")
+        db.execSQL("CREATE TABLE sync_products (id INTEGER PRIMARY KEY NOT NULL, payload TEXT NOT NULL)")
+        db.execSQL("CREATE TABLE sync_state (`key` INTEGER PRIMARY KEY NOT NULL, sequence INTEGER NOT NULL)")
     }
 }

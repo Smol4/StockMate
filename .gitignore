@@ -5,3 +5,6 @@
 local.properties
 *.iml
 captures/
+app/google-services.json
+.firebase/
+firebase-debug.log

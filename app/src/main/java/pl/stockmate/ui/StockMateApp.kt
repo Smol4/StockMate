@@ -29,7 +29,7 @@ private enum class Tab(val route: String, val title: String, val icon: Int) {
 }
 
 @Composable
-fun StockMateApp(model: InventoryViewModel) {
+internal fun StockMateApp(model: InventoryViewModel, account: AccountViewModel) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val scanning = entry?.destination?.route == scannerRoute
@@ -125,7 +125,7 @@ fun StockMateApp(model: InventoryViewModel) {
                         onAssign = { returnToProducts("formCode", code = it) }
                     )
                 }
-                composable(Tab.Settings.route) { SettingsScreen() }
+                composable(Tab.Settings.route) { SettingsScreen(account) }
             }
         }
     }
