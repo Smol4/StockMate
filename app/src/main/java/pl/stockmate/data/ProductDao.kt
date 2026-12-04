@@ -3,6 +3,7 @@ package pl.stockmate.data
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -11,5 +12,17 @@ interface ProductDao {
     fun observeAll(): Flow<List<Product>>
 
     @Insert
-    suspend fun insert(product: Product)
+    suspend fun insert(product: Product): Long
+
+    @Query("SELECT * FROM products WHERE id = :id")
+    suspend fun find(id: Long): Product?
+
+    @Query("UPDATE products SET quantity = :quantity, modifiedAt = :modifiedAt WHERE id = :id")
+    suspend fun updateQuantity(id: Long, quantity: Int, modifiedAt: Long): Int
+
+    @Update
+    suspend fun update(product: Product): Int
+
+    @Query("DELETE FROM products WHERE id = :id")
+    suspend fun delete(id: Long): Int
 }
