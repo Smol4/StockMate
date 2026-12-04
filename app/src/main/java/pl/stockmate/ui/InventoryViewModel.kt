@@ -77,6 +77,8 @@ class InventoryViewModel(private val repository: ProductRepository) : ViewModel(
         }
     }
 
+    internal fun scanner(assign: Boolean, editingId: Long?) = ScannerViewModel(repository, assign, editingId)
+
     fun retry() {
         reload.value++
     }

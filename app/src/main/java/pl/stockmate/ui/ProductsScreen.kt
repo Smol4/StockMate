@@ -39,11 +39,33 @@ fun ProductsScreen(
     onReset: () -> Unit,
     onRetry: () -> Unit,
     onMove: (Long, MovementType, Int, String) -> Unit,
-    onHistory: (Long) -> Unit
+    onHistory: (Long) -> Unit,
+    onScan: (Long?) -> Unit,
+    scannedProduct: Long?,
+    newProductCode: String?,
+    formCode: String?,
+    onProductOpened: () -> Unit,
+    onNewCodeConsumed: () -> Unit,
+    onFormCodeConsumed: () -> Unit
 ) {
     var selectedId by rememberSaveable { mutableStateOf<Long?>(null) }
     var formOpen by rememberSaveable { mutableStateOf(false) }
     var movement by rememberSaveable { mutableStateOf<MovementType?>(null) }
+    var initialCode by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(scannedProduct, newProductCode) {
+        if (scannedProduct != null) {
+            selectedId = scannedProduct
+            formOpen = false
+            movement = null
+            onProductOpened()
+        } else if (newProductCode != null) {
+            selectedId = null
+            formOpen = true
+            movement = null
+            initialCode = newProductCode
+            onNewCodeConsumed()
+        }
+    }
     val scope = rememberCoroutineScope()
     val listState = rememberSaveableStateHolder()
     val busy = state == SaveState.Saving
@@ -86,7 +108,11 @@ fun ProductsScreen(
                         Text("Wróć do listy")
                     }
                 }
-                formOpen -> ProductForm(product, state, { onSave(it, product) }, ::close)
+                formOpen -> ProductForm(
+                    product, state, { onSave(it, product) }, ::close, formCode ?: initialCode,
+                    { initialCode = null; onFormCodeConsumed() },
+                    { onScan(product?.id ?: 0L) }
+                )
                 product != null -> ProductDetails(product, state, {
                     onReset()
                     formOpen = true
@@ -95,7 +121,7 @@ fun ProductsScreen(
                     movement = it
                 }, { onHistory(product.id) }, movement != null)
                 else -> listState.SaveableStateProvider("productList") {
-                    ProductList(inventory.products, { formOpen = true }, { selectedId = it })
+                    ProductList(inventory.products, { formOpen = true }, { selectedId = it }, { onScan(null) })
                 }
             }
             val active = movement
@@ -112,7 +138,7 @@ fun ProductsScreen(
 }
 
 @Composable
-private fun ProductList(products: List<Product>, onAdd: () -> Unit, onOpen: (Long) -> Unit) {
+private fun ProductList(products: List<Product>, onAdd: () -> Unit, onOpen: (Long) -> Unit, onScan: () -> Unit) {
     val focus = LocalFocusManager.current
     var query by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
@@ -143,7 +169,10 @@ private fun ProductList(products: List<Product>, onAdd: () -> Unit, onOpen: (Lon
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item {
-            Button(onClick = onAdd) { Text("Dodaj produkt") }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onAdd) { Text("Dodaj produkt") }
+                OutlinedButton(onClick = onScan) { Text("Skanuj kod") }
+            }
             OutlinedTextField(
                 query, { query = it }, modifier = Modifier.fillMaxWidth(),
                 label = { Text("Szukaj po nazwie lub kodzie") }, singleLine = true,

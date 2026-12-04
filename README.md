@@ -43,3 +43,9 @@ Szczegóły produktu udostępniają przyjęcie PZ, wydanie WZ i przejście do hi
 Migracja Room z wersji 2 do 3 dodaje tabelę operacji i indeksy wyszukiwania. Dotychczasowe salda są zachowane bez tworzenia wpisów w historii. Baza w wersji 1 przechodzi kolejno obie migracje. Ruch aktualizuje stan i zapisuje wpis w jednej transakcji, a wydanie ponad dostępny stan jest odrzucane. Wpis zawiera kopię nazwy i jednostki z chwili operacji, dzięki czemu pozostaje czytelny po zmianie nazwy albo usunięciu produktu. Jednostkę wybiera się podczas tworzenia produktu.
 
 Historia pobiera operacje partiami po 50 z Room i filtruje je w SQL według typu i produktu. Rekordy z tym samym czasem są porządkowane według identyfikatora. Testy obejmują pusty i częściowy stan, przepełnienie, wycofanie transakcji, równoległe zapisy, ponowne otwarcie bazy, zachowanie historii po usunięciu produktu oraz odtworzenie aktywności podczas pracy z formularzem.
+
+## Skanowanie kodów
+
+Przycisk **Skanuj kod** na Pulpicie i w Produktach otwiera skaner. Znany kod prowadzi do szczegółów produktu, a nieznany pozwala otworzyć formularz z uzupełnionym kodem. Przycisk **Skanuj kod do formularza** uzupełnia pole kodu i zachowuje pozostałe wartości. Produkt zapisuje się po wybraniu **Zapisz**.
+
+CameraX 1.4.2 obsługuje podgląd i cykl życia aparatu. ML Kit Barcode Scanning 17.3.0 ma model umieszczony w aplikacji. Obsługiwane formaty to EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39 i QR. Ręczne wpisanie kodu działa również bez uprawnienia do aparatu. Kody mają do 512 znaków, zachowują wielkość liter i zera wiodące. Zawartość QR trafia do wyszukiwania jako tekst. Etap nie wymaga zmiany schematu Room.

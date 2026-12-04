@@ -10,7 +10,15 @@ import pl.stockmate.data.Product
 import pl.stockmate.domain.MeasureUnit
 
 @Composable
-fun DashboardScreen(products: List<Product>?) {
+fun DashboardScreen(products: List<Product>?, onScan: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Button(onClick = onScan) { Text("Skanuj kod") }
+        DashboardSummary(products)
+    }
+}
+
+@Composable
+private fun DashboardSummary(products: List<Product>?) {
     if (products == null) {
         CircularProgressIndicator()
         return

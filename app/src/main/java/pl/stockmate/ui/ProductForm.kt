@@ -14,6 +14,7 @@ import pl.stockmate.data.Product
 import pl.stockmate.domain.MeasureUnit
 import pl.stockmate.domain.ProductDraft
 import pl.stockmate.domain.ProductInput
+import pl.stockmate.domain.normalizeProductCode
 import pl.stockmate.domain.parseCount
 import pl.stockmate.domain.parsePrice
 import pl.stockmate.domain.priceText
@@ -23,7 +24,10 @@ internal fun ProductForm(
     product: Product?,
     state: SaveState,
     onSave: (ProductInput) -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    scannedCode: String?,
+    onCodeUsed: () -> Unit,
+    onScan: () -> Unit
 ) {
     var name by rememberSaveable(product?.id) { mutableStateOf(product?.name.orEmpty()) }
     var description by rememberSaveable(product?.id) { mutableStateOf(product?.description.orEmpty()) }
@@ -33,6 +37,12 @@ internal fun ProductForm(
     var quantity by rememberSaveable(product?.id) { mutableStateOf("0") }
     var price by rememberSaveable(product?.id) { mutableStateOf(priceText(product?.priceCents ?: 0)) }
     var minimum by rememberSaveable(product?.id) { mutableStateOf((product?.minimum ?: 0).toString()) }
+    LaunchedEffect(scannedCode) {
+        if (scannedCode != null) {
+            code = scannedCode
+            onCodeUsed()
+        }
+    }
     val input = ProductDraft(name, description, code, category, quantity, unit, price, minimum).parse()
     val enabled = state != SaveState.Saving && state != SaveState.Saved
     Column(Modifier.fillMaxSize().imePadding()) {
@@ -53,7 +63,11 @@ internal fun ProductForm(
             } else {
                 Text("Stan: ${product.quantity} ${product.unit.label}. Zmienisz go przez przyjęcie lub wydanie.")
             }
-            ProductField("Kod kreskowy / QR", code, { code = it }, enabled)
+            ProductField(
+                "Kod kreskowy / QR", code, { code = it }, enabled,
+                if (code.isNotBlank() && normalizeProductCode(code) == null) "Podaj kod do 512 znaków bez znaków sterujących." else null
+            )
+            OutlinedButton(onClick = onScan, enabled = enabled) { Text("Skanuj kod do formularza") }
             ProductField("Kategoria", category, { category = it }, enabled)
             ProductField("Opis (opcjonalnie)", description, { description = it }, enabled, singleLine = false)
             ProductField(

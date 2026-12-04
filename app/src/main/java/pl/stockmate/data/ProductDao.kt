@@ -11,6 +11,9 @@ interface ProductDao {
     @Query("SELECT * FROM products ORDER BY name COLLATE NOCASE, id")
     fun observeAll(): Flow<List<Product>>
 
+    @Query("SELECT id FROM products WHERE code = :code LIMIT 1")
+    suspend fun findIdByCode(code: String): Long?
+
     @Insert
     suspend fun insert(product: Product): Long
 

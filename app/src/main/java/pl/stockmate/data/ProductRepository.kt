@@ -27,6 +27,8 @@ class ProductRepository(private val database: StockDatabase) {
             listOfNotNull<Any>(productId, type?.name, limit).toTypedArray()
         ))
 
+    suspend fun findProductIdByCode(code: String): Long? = dao.findIdByCode(code)
+
     suspend fun save(input: ProductInput, existing: Product?): Boolean = database.withTransaction {
         val current = existing?.let { dao.find(it.id) }
         if (existing != null && current == null) return@withTransaction false

@@ -23,8 +23,9 @@ data class ProductDraft(
         val threshold = parseCount(minimum) ?: return null
         val priceCents = parsePrice(price) ?: return null
         val trimmedName = name.trim().takeIf { it.isNotEmpty() } ?: return null
+        val identifier = if (code.isBlank()) null else normalizeProductCode(code) ?: return null
         return ProductInput(
-            trimmedName, count, description.trim().ifEmpty { null }, code.trim().ifEmpty { null },
+            trimmedName, count, description.trim().ifEmpty { null }, identifier,
             category.trim().ifEmpty { DEFAULT_CATEGORY }, unit, priceCents, threshold
         )
     }
