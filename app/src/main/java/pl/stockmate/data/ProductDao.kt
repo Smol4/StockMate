@@ -14,6 +14,9 @@ interface ProductDao {
     @Query("SELECT id FROM products WHERE code = :code LIMIT 1")
     suspend fun findIdByCode(code: String): Long?
 
+    @Query("SELECT * FROM products ORDER BY name COLLATE NOCASE, id")
+    suspend fun exportProducts(): List<Product>
+
     @Insert
     suspend fun insert(product: Product): Long
 

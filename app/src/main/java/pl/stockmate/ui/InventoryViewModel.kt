@@ -77,6 +77,10 @@ class InventoryViewModel(private val repository: ProductRepository) : ViewModel(
         }
     }
 
+    internal fun dashboard() = DashboardViewModel(repository)
+
+    internal fun reports(saved: androidx.lifecycle.SavedStateHandle) = ReportsViewModel(repository, saved)
+
     internal fun scanner(assign: Boolean, editingId: Long?) = ScannerViewModel(repository, assign, editingId)
 
     fun retry() {

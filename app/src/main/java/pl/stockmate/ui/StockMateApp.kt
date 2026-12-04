@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
@@ -23,6 +24,7 @@ private enum class Tab(val route: String, val title: String, val icon: Int) {
     Dashboard("dashboard", "Pulpit", R.drawable.ic_dashboard),
     Products("products", "Produkty", R.drawable.ic_products),
     History("history?productId={productId}", "Historia", R.drawable.ic_history),
+    Reports("reports", "Raporty", R.drawable.ic_reports),
     Settings("settings", "Ustawienia", R.drawable.ic_settings)
 }
 
@@ -38,7 +40,7 @@ fun StockMateApp(model: InventoryViewModel) {
         }
     }
     fun returnToProducts(key: String, id: Long? = null, code: String? = null) {
-        nav.popBackStack()
+        if (nav.currentDestination?.route == scannerRoute) nav.popBackStack()
         if (nav.currentDestination?.route != Tab.Products.route) {
             nav.navigate(Tab.Products.route) { launchSingleTop = true }
         }
@@ -48,7 +50,6 @@ fun StockMateApp(model: InventoryViewModel) {
         }
     }
     val inventory by model.inventory.collectAsStateWithLifecycle()
-    val products = (inventory as? InventoryState.Ready)?.products
     val snackbar = remember { SnackbarHostState() }
     val mutation by model.saveState.collectAsStateWithLifecycle()
     Scaffold(
@@ -77,7 +78,15 @@ fun StockMateApp(model: InventoryViewModel) {
             Text(if (scanning) "Skaner kodów" else current.title, Modifier.padding(vertical = 20.dp), style = MaterialTheme.typography.headlineLarge)
             SnackbarHost(snackbar)
             NavHost(nav, startDestination = Tab.Dashboard.route) {
-                composable(Tab.Dashboard.route) { InventoryContent(inventory, model::retry) { DashboardScreen(products) { openScanner(null) } } }
+                composable(Tab.Dashboard.route) {
+                    val dashboard = viewModel { model.dashboard() }
+                    DashboardScreen(dashboard, { openScanner(null) }, { returnToProducts("scannedProduct", id = it) },
+                        { nav.navigate("history") { launchSingleTop = true } })
+                }
+                composable(Tab.Reports.route) {
+                    val reports = viewModel { model.reports(createSavedStateHandle()) }
+                    ReportsScreen(reports)
+                }
                 composable(Tab.Products.route) { productEntry ->
                     val results = productEntry.savedStateHandle
                     val productId by results.getStateFlow<Long?>("scannedProduct", null).collectAsStateWithLifecycle()
@@ -119,15 +128,5 @@ fun StockMateApp(model: InventoryViewModel) {
                 composable(Tab.Settings.route) { SettingsScreen() }
             }
         }
-    }
-}
-
-@Composable
-private fun InventoryContent(state: InventoryState, onRetry: () -> Unit, content: @Composable () -> Unit) {
-    if (state == InventoryState.Failed) {
-        Text("Nie udało się odczytać magazynu.", color = MaterialTheme.colorScheme.error)
-        OutlinedButton(onClick = onRetry) { Text("Spróbuj ponownie") }
-    } else {
-        content()
     }
 }

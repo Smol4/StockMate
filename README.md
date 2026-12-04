@@ -34,7 +34,7 @@ Testy JUnit weryfikują walidację ilości i cen. Testy Robolectric obejmują mi
 
 Migracja Room z wersji 1 do 2 zachowuje identyfikatory, nazwy, ilości i daty utworzenia. Dla dotychczasowych produktów ustawia jednostkę `szt.`, kategorię **Bez kategorii**, cenę i minimum równe 0 oraz datę modyfikacji równą dacie utworzenia. Kod i opis pozostają puste.
 
-Kod kreskowy lub QR wpisuje się w formularzu. Niepuste kody mają unikalność w bazie. Ilość i minimum są liczbami całkowitymi w wybranej jednostce. Produkt jest oznaczony jako poniżej minimum wtedy, gdy jego ilość jest ściśle mniejsza od minimum. Zakładka **Historia** pokazuje przyjęcia PZ i wydania WZ.
+Kod kreskowy lub QR wpisuje się w formularzu. Niepuste kody mają unikalność w bazie. Ilość i minimum są liczbami całkowitymi w wybranej jednostce. Produkt jest oznaczony jako poniżej minimum wtedy, gdy ma ustawione dodatnie minimum, a jego ilość jest mniejsza lub równa temu progowi. Zakładka **Historia** pokazuje przyjęcia PZ i wydania WZ.
 
 ## Operacje magazynowe
 
@@ -49,3 +49,11 @@ Historia pobiera operacje partiami po 50 z Room i filtruje je w SQL według typu
 Przycisk **Skanuj kod** na Pulpicie i w Produktach otwiera skaner. Znany kod prowadzi do szczegółów produktu, a nieznany pozwala otworzyć formularz z uzupełnionym kodem. Przycisk **Skanuj kod do formularza** uzupełnia pole kodu i zachowuje pozostałe wartości. Produkt zapisuje się po wybraniu **Zapisz**.
 
 CameraX 1.4.2 obsługuje podgląd i cykl życia aparatu. ML Kit Barcode Scanning 17.3.0 ma model umieszczony w aplikacji. Obsługiwane formaty to EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39 i QR. Ręczne wpisanie kodu działa również bez uprawnienia do aparatu. Kody mają do 512 znaków, zachowują wielkość liter i zera wiodące. Zawartość QR trafia do wyszukiwania jako tekst. Etap nie wymaga zmiany schematu Room.
+
+## Raporty i eksport CSV
+
+Pulpit pokazuje aktualne stany w podziale na jednostki, wartość zapasów, alerty, liczniki operacji dla wybranego okresu i pięć ostatnich ruchów. Niski stan oznacza ilość równą lub niższą od dodatniego minimum. Widok produktów i pulpit stosują tę samą definicję.
+
+Karta **Raporty** pozwala wybrać ostatnie 7 lub 30 dni, bieżący miesiąc albo własny zakres. Daty wpisuje się w formacie RRRR-MM-DD. Raport obejmuje obie daty w lokalnej strefie urządzenia. Wykres aktywności przedstawia liczbę ruchów w dniach z wpisami, a dla zakresów powyżej około dwóch miesięcy grupuje je miesięcznie. Wydania są porównywane osobno dla każdej jednostki. Wartość magazynu i rankingi wartości korzystają z aktualnych stanów i cen. Aplikacja nie przechowuje historycznej ceny operacji.
+
+**Eksport produktów** zapisuje bieżący katalog. **Eksport historii** uwzględnia wybrany zakres wraz z operacjami usuniętych produktów. Systemowe okno pozwala wskazać miejsce zapisu, a po udanym eksporcie można udostępnić dokument. Pliki mają kodowanie UTF-8 z BOM, separator średnik, przecinek dziesiętny i daty z przesunięciem strefy czasowej. W arkuszu warto importować kolumnę Kod jako tekst, aby zachować zera wiodące. Tekst mogący uruchomić formułę otrzymuje w CSV poprzedzający apostrof.

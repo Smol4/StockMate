@@ -6,9 +6,23 @@ import androidx.room.Query
 import androidx.room.RawQuery
 import androidx.sqlite.db.SupportSQLiteQuery
 import kotlinx.coroutines.flow.Flow
+import pl.stockmate.domain.MovementCounts
 
 @Dao
 interface MovementDao {
+    @Query("SELECT * FROM stock_movements WHERE occurredAt >= :start AND occurredAt < :end ORDER BY occurredAt DESC, id DESC")
+    fun inRange(start: Long, end: Long): Flow<List<StockMovement>>
+
+    @Query("SELECT * FROM stock_movements WHERE occurredAt >= :start AND occurredAt < :end ORDER BY occurredAt DESC, id DESC")
+    suspend fun exportMovements(start: Long, end: Long): List<StockMovement>
+
+    @Query("""
+        SELECT COUNT(CASE WHEN type = 'PZ' THEN 1 END) AS receipts,
+               COUNT(CASE WHEN type = 'WZ' THEN 1 END) AS issues
+        FROM stock_movements WHERE occurredAt >= :start AND occurredAt < :end
+    """)
+    fun counts(start: Long, end: Long): Flow<MovementCounts>
+
     @Insert
     suspend fun insert(movement: StockMovement)
 

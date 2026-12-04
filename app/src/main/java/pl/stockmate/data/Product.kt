@@ -20,5 +20,5 @@ data class Product(
     @ColumnInfo(defaultValue = "0") val minimum: Int = 0,
     @ColumnInfo(defaultValue = "0") val modifiedAt: Long = createdAt
 ) {
-    val belowMinimum: Boolean get() = quantity < minimum
+    val belowMinimum: Boolean get() = minimum > 0 && quantity <= minimum
 }

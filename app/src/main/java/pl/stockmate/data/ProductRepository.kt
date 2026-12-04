@@ -3,6 +3,7 @@ package pl.stockmate.data
 import androidx.room.withTransaction
 import androidx.sqlite.db.SimpleSQLiteQuery
 import pl.stockmate.domain.ProductInput
+import pl.stockmate.domain.ReportRange
 
 enum class MovementResult { Saved, InvalidQuantity, InsufficientStock, Overflow, Missing }
 
@@ -26,6 +27,14 @@ class ProductRepository(private val database: StockDatabase) {
             },
             listOfNotNull<Any>(productId, type?.name, limit).toTypedArray()
         ))
+
+    fun movementCounts(range: ReportRange) = movements.counts(range.start, range.endExclusive)
+
+    fun movementsInRange(range: ReportRange) = movements.inRange(range.start, range.endExclusive)
+
+    suspend fun exportProducts() = dao.exportProducts()
+
+    suspend fun exportMovements(range: ReportRange) = movements.exportMovements(range.start, range.endExclusive)
 
     suspend fun findProductIdByCode(code: String): Long? = dao.findIdByCode(code)
 
