@@ -7,8 +7,11 @@ plugins {
     id("androidx.room")
 }
 
+val firebaseEmulator = providers.gradleProperty("stockmateFirebaseEmulator").orNull == "true"
+val localOnly = providers.gradleProperty("stockmateLocalOnly").orNull == "true"
+
 val firebaseConfig = layout.projectDirectory.file("google-services.json").asFile
-val firebaseProject = firebaseConfig.takeIf { it.isFile }?.let {
+val firebaseProject = firebaseConfig.takeIf { !firebaseEmulator && !localOnly && it.isFile }?.let {
     JsonSlurper().parse(it) as Map<*, *>
 }
 val firebaseClient = (firebaseProject?.get("client") as? List<*>)?.filterIsInstance<Map<*, *>>()?.firstOrNull {
@@ -17,8 +20,6 @@ val firebaseClient = (firebaseProject?.get("client") as? List<*>)?.filterIsInsta
     android?.get("package_name") == "pl.stockmate"
 }
 require(firebaseProject == null || firebaseClient != null) { "google-services.json needs an Android client for pl.stockmate." }
-
-val firebaseEmulator = providers.gradleProperty("stockmateFirebaseEmulator").orNull == "true"
 
 android {
     namespace = "pl.stockmate"
@@ -53,6 +54,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        resValues = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

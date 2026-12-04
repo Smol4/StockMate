@@ -1,0 +1,13 @@
+digraph Room {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.4, ranksep=0.55]
+  node [shape=box, style="rounded,filled", fillcolor="#e8eef9", color="#4d6386", fontname="Arial"]
+  edge [fontname="Arial", fontsize=10, color="#4d6386"]
+  product [label="products\nPK id\nkod UNIQUE, ilość, minimum, cena w groszach"]
+  movement [label="stock_movements\nPK id\nFK liveProductId, productId, typ, ilość, daty"]
+  queue [label="sync_queue\nPK orderId\neventId UNIQUE, payload, konflikt"]
+  productSync [label="sync_products\nPK id\npotwierdzona projekcja produktu"]
+  state [label="sync_state\nPK key\nkursor sequence"]
+  movement -> product [label="0..1 przez liveProductId\nON DELETE SET NULL"]
+  queue -> productSync [style=dashed, label="odtworzenie stanu w SyncStore"]
+  state -> productSync [style=dashed, label="pozycja dziennika"]
+}

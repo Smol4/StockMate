@@ -1,0 +1,14 @@
+digraph StockMate {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.55]
+  node [shape=ellipse, style="filled", fillcolor="#e8eef9", color="#4d6386", fontname="Arial"]
+  edge [arrowhead=none, color="#4d6386"]
+  user [shape=box, label="Użytkownik"]
+  account [shape=box, label="Zalogowany użytkownik"]
+  catalog [label="Zarządza produktami\ni wyszukuje po kodzie"]
+  stock [label="Wykonuje PZ/WZ\ni przegląda historię"]
+  export [label="Odczytuje raporty\ni eksportuje CSV"]
+  sync [label="Synchronizuje magazyn\ni rozwiązuje konflikty"]
+  user -> {catalog stock export}
+  account -> sync
+  account -> user [arrowhead=empty]
+}

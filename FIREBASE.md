@@ -42,3 +42,5 @@ firebase emulators:exec --project demo-stockmate --only auth,firestore "node --t
 ```
 
 Do ręcznych testów Androida uruchom `firebase emulators:start --project demo-stockmate --only auth,firestore` i zbuduj Debug z `-PstockmateFirebaseEmulator=true`. Na standardowym emulatorze Androida aplikacja użyje hosta `10.0.2.2` i portów 9099 oraz 8080. W tej konfiguracji używaj wyłącznie fikcyjnych adresów i testowych danych. Link resetowania hasła do ręcznego testu pojawia się w konsoli emulatora Auth. Wersja testowa ma oddzielny identyfikator aplikacji `pl.stockmate.firebase.test` i oddzielne dane lokalne. Wersja produkcyjna ignoruje przełącznik testowy.
+
+Warianty z `-PstockmateFirebaseEmulator=true` albo `-PstockmateLocalOnly=true` pomijają rzeczywisty plik `app/google-services.json`. Pierwszy służy do lokalnych testów kont i synchronizacji, drugi do demonstracji magazynu Room.

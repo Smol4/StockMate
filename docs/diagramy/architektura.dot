@@ -1,0 +1,18 @@
+digraph StockMate {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.6]
+  node [shape=box, style="rounded,filled", fillcolor="#e8eef9", color="#4d6386", fontname="Arial"]
+  edge [fontname="Arial", fontsize=10, color="#4d6386"]
+  ui [label="Compose / Navigation"]
+  vm [label="ViewModel\nStan ekranów"]
+  repo [label="ProductRepository"]
+  room [label="Room / DAO"]
+  sync [label="SyncEngine / kolejka Room"]
+  firebase [label="Firebase Auth / Firestore"]
+  ui -> vm [label="zdarzenia"]
+  vm -> ui [label="stan"]
+  vm -> repo
+  repo -> room [dir=both]
+  room -> sync [dir=both]
+  sync -> firebase [dir=both]
+  vm -> firebase [label="konto"]
+}

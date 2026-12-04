@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="811pt" height="289pt"
+ viewBox="0.00 0.00 811.00 289.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 271.4)">
+<title>Room</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-271.4 792.62,-271.4 792.62,18 -18,18"/>
+<g id="node1" class="node">
+<title>product</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M762.62,-58.4C762.62,-58.4 474.98,-58.4 474.98,-58.4 468.98,-58.4 462.98,-52.4 462.98,-46.4 462.98,-46.4 462.98,-12 462.98,-12 462.98,-6 468.98,0 474.98,0 474.98,0 762.62,0 762.62,0 768.62,0 774.62,-6 774.62,-12 774.62,-12 774.62,-46.4 774.62,-46.4 774.62,-52.4 768.62,-58.4 762.62,-58.4"/>
+<text xml:space="preserve" text-anchor="middle" x="618.8" y="-41.8" font-family="Arial" font-size="14.00">products</text>
+<text xml:space="preserve" text-anchor="middle" x="618.8" y="-25" font-family="Arial" font-size="14.00">PK id</text>
+<text xml:space="preserve" text-anchor="middle" x="618.8" y="-8.2" font-family="Arial" font-size="14.00">kod UNIQUE, ilość, minimum, cena w groszach</text>
+</g>
+<g id="node2" class="node">
+<title>movement</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M270.9,-58.4C270.9,-58.4 12,-58.4 12,-58.4 6,-58.4 0,-52.4 0,-46.4 0,-46.4 0,-12 0,-12 0,-6 6,0 12,0 12,0 270.9,0 270.9,0 276.9,0 282.9,-6 282.9,-12 282.9,-12 282.9,-46.4 282.9,-46.4 282.9,-52.4 276.9,-58.4 270.9,-58.4"/>
+<text xml:space="preserve" text-anchor="middle" x="141.45" y="-41.8" font-family="Arial" font-size="14.00">stock_movements</text>
+<text xml:space="preserve" text-anchor="middle" x="141.45" y="-25" font-family="Arial" font-size="14.00">PK id</text>
+<text xml:space="preserve" text-anchor="middle" x="141.45" y="-8.2" font-family="Arial" font-size="14.00">FK liveProductId, productId, typ, ilość, daty</text>
+</g>
+<g id="edge1" class="edge">
+<title>movement&#45;&gt;product</title>
+<path fill="none" stroke="#4d6386" d="M283.14,-29.2C335.9,-29.2 396.36,-29.2 451.24,-29.2"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="450.99,-32.7 460.99,-29.2 450.99,-25.7 450.99,-32.7"/>
+<text xml:space="preserve" text-anchor="middle" x="372.94" y="-44.2" font-family="Arial" font-size="10.00">0..1 przez liveProductId</text>
+<text xml:space="preserve" text-anchor="middle" x="372.94" y="-32.2" font-family="Arial" font-size="10.00">ON DELETE SET NULL</text>
+</g>
+<g id="node3" class="node">
+<title>queue</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M243.67,-253.4C243.67,-253.4 39.23,-253.4 39.23,-253.4 33.23,-253.4 27.23,-247.4 27.23,-241.4 27.23,-241.4 27.23,-207 27.23,-207 27.23,-201 33.23,-195 39.23,-195 39.23,-195 243.67,-195 243.67,-195 249.67,-195 255.67,-201 255.67,-207 255.67,-207 255.67,-241.4 255.67,-241.4 255.67,-247.4 249.67,-253.4 243.67,-253.4"/>
+<text xml:space="preserve" text-anchor="middle" x="141.45" y="-236.8" font-family="Arial" font-size="14.00">sync_queue</text>
+<text xml:space="preserve" text-anchor="middle" x="141.45" y="-220" font-family="Arial" font-size="14.00">PK orderId</text>
+<text xml:space="preserve" text-anchor="middle" x="141.45" y="-203.2" font-family="Arial" font-size="14.00">eventId UNIQUE, payload, konflikt</text>
+</g>
+<g id="node4" class="node">
+<title>productSync</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M715.58,-188.4C715.58,-188.4 522.02,-188.4 522.02,-188.4 516.02,-188.4 510.02,-182.4 510.02,-176.4 510.02,-176.4 510.02,-142 510.02,-142 510.02,-136 516.02,-130 522.02,-130 522.02,-130 715.58,-130 715.58,-130 721.58,-130 727.58,-136 727.58,-142 727.58,-142 727.58,-176.4 727.58,-176.4 727.58,-182.4 721.58,-188.4 715.58,-188.4"/>
+<text xml:space="preserve" text-anchor="middle" x="618.8" y="-171.8" font-family="Arial" font-size="14.00">sync_products</text>
+<text xml:space="preserve" text-anchor="middle" x="618.8" y="-155" font-family="Arial" font-size="14.00">PK id</text>
+<text xml:space="preserve" text-anchor="middle" x="618.8" y="-138.2" font-family="Arial" font-size="14.00">potwierdzona projekcja produktu</text>
+</g>
+<g id="edge2" class="edge">
+<title>queue&#45;&gt;productSync</title>
+<path fill="none" stroke="#4d6386" stroke-dasharray="5,2" d="M256.01,-208.67C329.15,-198.67 424.09,-185.69 498.36,-175.53"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="498.7,-179.02 508.13,-174.2 497.75,-172.08 498.7,-179.02"/>
+<text xml:space="preserve" text-anchor="middle" x="372.94" y="-204.32" font-family="Arial" font-size="10.00">odtworzenie stanu w SyncStore</text>
+</g>
+<g id="node5" class="node">
+<title>state</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M189.2,-166.4C189.2,-166.4 93.7,-166.4 93.7,-166.4 87.7,-166.4 81.7,-160.4 81.7,-154.4 81.7,-154.4 81.7,-120 81.7,-120 81.7,-114 87.7,-108 93.7,-108 93.7,-108 189.2,-108 189.2,-108 195.2,-108 201.2,-114 201.2,-120 201.2,-120 201.2,-154.4 201.2,-154.4 201.2,-160.4 195.2,-166.4 189.2,-166.4"/>
+<text xml:space="preserve" text-anchor="middle" x="141.45" y="-149.8" font-family="Arial" font-size="14.00">sync_state</text>
+<text xml:space="preserve" text-anchor="middle" x="141.45" y="-133" font-family="Arial" font-size="14.00">PK key</text>
+<text xml:space="preserve" text-anchor="middle" x="141.45" y="-116.2" font-family="Arial" font-size="14.00">kursor sequence</text>
+</g>
+<g id="edge3" class="edge">
+<title>state&#45;&gt;productSync</title>
+<path fill="none" stroke="#4d6386" stroke-dasharray="5,2" d="M201.69,-139.94C275.59,-143.36 403.73,-149.29 498.34,-153.67"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="498.04,-157.16 508.19,-154.13 498.36,-150.17 498.04,-157.16"/>
+<text xml:space="preserve" text-anchor="middle" x="372.94" y="-153.82" font-family="Arial" font-size="10.00">pozycja dziennika</text>
+</g>
+</g>
+</svg>

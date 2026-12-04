@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="728pt" height="263pt"
+ viewBox="0.00 0.00 728.00 263.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 244.83)">
+<title>StockMate</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-244.83 709.57,-244.83 709.57,18 -18,18"/>
+<g id="node1" class="node">
+<title>user</title>
+<polygon fill="#e8eef9" stroke="#4d6386" points="364.83,-131.42 277.25,-131.42 277.25,-95.42 364.83,-95.42 364.83,-131.42"/>
+<text xml:space="preserve" text-anchor="middle" x="321.04" y="-109.22" font-family="Arial" font-size="14.00">Użytkownik</text>
+</g>
+<g id="node3" class="node">
+<title>catalog</title>
+<ellipse fill="#e8eef9" stroke="#4d6386" cx="584.51" cy="-197.42" rx="107.06" ry="29.42"/>
+<text xml:space="preserve" text-anchor="middle" x="584.51" y="-201.62" font-family="Arial" font-size="14.00">Zarządza produktami</text>
+<text xml:space="preserve" text-anchor="middle" x="584.51" y="-184.82" font-family="Arial" font-size="14.00">i wyszukuje po kodzie</text>
+</g>
+<g id="edge1" class="edge">
+<title>user&#45;&gt;catalog</title>
+<path fill="none" stroke="#4d6386" d="M365.22,-127.29C405.54,-140.24 466.43,-159.8 513.67,-174.98"/>
+</g>
+<g id="node4" class="node">
+<title>stock</title>
+<ellipse fill="#e8eef9" stroke="#4d6386" cx="584.51" cy="-113.42" rx="94.4" ry="29.42"/>
+<text xml:space="preserve" text-anchor="middle" x="584.51" y="-117.62" font-family="Arial" font-size="14.00">Wykonuje PZ/WZ</text>
+<text xml:space="preserve" text-anchor="middle" x="584.51" y="-100.82" font-family="Arial" font-size="14.00">i przegląda historię</text>
+</g>
+<g id="edge2" class="edge">
+<title>user&#45;&gt;stock</title>
+<path fill="none" stroke="#4d6386" d="M365.22,-113.42C399.01,-113.42 447.26,-113.42 489.8,-113.42"/>
+</g>
+<g id="node5" class="node">
+<title>export</title>
+<ellipse fill="#e8eef9" stroke="#4d6386" cx="584.51" cy="-29.42" rx="88.89" ry="29.42"/>
+<text xml:space="preserve" text-anchor="middle" x="584.51" y="-33.62" font-family="Arial" font-size="14.00">Odczytuje raporty</text>
+<text xml:space="preserve" text-anchor="middle" x="584.51" y="-16.82" font-family="Arial" font-size="14.00">i eksportuje CSV</text>
+</g>
+<g id="edge3" class="edge">
+<title>user&#45;&gt;export</title>
+<path fill="none" stroke="#4d6386" d="M365.08,-103.31C386.91,-97.91 413.75,-90.86 437.45,-83.42 467.12,-74.1 499.6,-62.26 526.39,-52.04"/>
+</g>
+<g id="node2" class="node">
+<title>account</title>
+<polygon fill="#e8eef9" stroke="#4d6386" points="164.63,-95.42 0,-95.42 0,-59.42 164.63,-59.42 164.63,-95.42"/>
+<text xml:space="preserve" text-anchor="middle" x="82.31" y="-73.22" font-family="Arial" font-size="14.00">Zalogowany użytkownik</text>
+</g>
+<g id="edge5" class="edge">
+<title>account&#45;&gt;user</title>
+<path fill="none" stroke="#4d6386" d="M165.11,-89.86C198.41,-94.92 235.99,-100.63 265.8,-105.17"/>
+<polygon fill="none" stroke="#4d6386" points="264.91,-108.57 275.32,-106.62 265.96,-101.65 264.91,-108.57"/>
+</g>
+<g id="node6" class="node">
+<title>sync</title>
+<ellipse fill="#e8eef9" stroke="#4d6386" cx="321.04" cy="-41.42" rx="116.41" ry="29.42"/>
+<text xml:space="preserve" text-anchor="middle" x="321.04" y="-45.62" font-family="Arial" font-size="14.00">Synchronizuje magazyn</text>
+<text xml:space="preserve" text-anchor="middle" x="321.04" y="-28.82" font-family="Arial" font-size="14.00">i rozwiązuje konflikty</text>
+</g>
+<g id="edge4" class="edge">
+<title>account&#45;&gt;sync</title>
+<path fill="none" stroke="#4d6386" d="M165.11,-64.98C183.02,-62.25 202.17,-59.34 220.68,-56.53"/>
+</g>
+</g>
+</svg>

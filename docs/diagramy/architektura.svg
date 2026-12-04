@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1142pt" height="124pt"
+ viewBox="0.00 0.00 1142.00 124.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 105.68)">
+<title>StockMate</title>
+<polygon fill="white" stroke="none" points="-18,18 -18,-105.68 1124.47,-105.68 1124.47,18 -18,18"/>
+<g id="node1" class="node">
+<title>ui</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M141.74,-39.68C141.74,-39.68 12,-39.68 12,-39.68 6,-39.68 0,-33.68 0,-27.68 0,-27.68 0,-15.68 0,-15.68 0,-9.68 6,-3.68 12,-3.68 12,-3.68 141.74,-3.68 141.74,-3.68 147.74,-3.68 153.74,-9.68 153.74,-15.68 153.74,-15.68 153.74,-27.68 153.74,-27.68 153.74,-33.68 147.74,-39.68 141.74,-39.68"/>
+<text xml:space="preserve" text-anchor="middle" x="76.87" y="-17.48" font-family="Arial" font-size="14.00">Compose / Navigation</text>
+</g>
+<g id="node2" class="node">
+<title>vm</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M330.7,-42.48C330.7,-42.48 253.1,-42.48 253.1,-42.48 247.1,-42.48 241.1,-36.48 241.1,-30.48 241.1,-30.48 241.1,-12.88 241.1,-12.88 241.1,-6.88 247.1,-0.88 253.1,-0.88 253.1,-0.88 330.7,-0.88 330.7,-0.88 336.7,-0.88 342.7,-6.88 342.7,-12.88 342.7,-12.88 342.7,-30.48 342.7,-30.48 342.7,-36.48 336.7,-42.48 330.7,-42.48"/>
+<text xml:space="preserve" text-anchor="middle" x="291.9" y="-25.88" font-family="Arial" font-size="14.00">ViewModel</text>
+<text xml:space="preserve" text-anchor="middle" x="291.9" y="-9.08" font-family="Arial" font-size="14.00">Stan ekranów</text>
+</g>
+<g id="edge1" class="edge">
+<title>ui&#45;&gt;vm</title>
+<path fill="none" stroke="#4d6386" d="M154.17,-21.68C178.9,-21.68 205.99,-21.68 229.49,-21.68"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="229.2,-25.18 239.2,-21.68 229.2,-18.18 229.2,-25.18"/>
+<text xml:space="preserve" text-anchor="middle" x="197.42" y="-24.68" font-family="Arial" font-size="10.00">zdarzenia</text>
+</g>
+<g id="edge2" class="edge">
+<title>vm&#45;&gt;ui</title>
+<path fill="none" stroke="#4d6386" d="M240.66,-5.83C233.48,-4.11 226.15,-2.64 219.1,-1.68 201.5,0.73 182.69,0.22 164.71,-1.77"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="164.32,1.71 154.84,-3.03 165.21,-5.23 164.32,1.71"/>
+<text xml:space="preserve" text-anchor="middle" x="197.42" y="-4.68" font-family="Arial" font-size="10.00">stan</text>
+</g>
+<g id="node3" class="node">
+<title>repo</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M506.86,-87.68C506.86,-87.68 399.7,-87.68 399.7,-87.68 393.7,-87.68 387.7,-81.68 387.7,-75.68 387.7,-75.68 387.7,-63.68 387.7,-63.68 387.7,-57.68 393.7,-51.68 399.7,-51.68 399.7,-51.68 506.86,-51.68 506.86,-51.68 512.86,-51.68 518.86,-57.68 518.86,-63.68 518.86,-63.68 518.86,-75.68 518.86,-75.68 518.86,-81.68 512.86,-87.68 506.86,-87.68"/>
+<text xml:space="preserve" text-anchor="middle" x="453.28" y="-65.48" font-family="Arial" font-size="14.00">ProductRepository</text>
+</g>
+<g id="edge3" class="edge">
+<title>vm&#45;&gt;repo</title>
+<path fill="none" stroke="#4d6386" d="M342.89,-36.73C354.68,-40.28 367.48,-44.14 380.04,-47.92"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="378.94,-51.24 389.53,-50.78 380.96,-44.54 378.94,-51.24"/>
+</g>
+<g id="node6" class="node">
+<title>firebase</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M1094.47,-39.68C1094.47,-39.68 948.41,-39.68 948.41,-39.68 942.41,-39.68 936.41,-33.68 936.41,-27.68 936.41,-27.68 936.41,-15.68 936.41,-15.68 936.41,-9.68 942.41,-3.68 948.41,-3.68 948.41,-3.68 1094.47,-3.68 1094.47,-3.68 1100.47,-3.68 1106.47,-9.68 1106.47,-15.68 1106.47,-15.68 1106.47,-27.68 1106.47,-27.68 1106.47,-33.68 1100.47,-39.68 1094.47,-39.68"/>
+<text xml:space="preserve" text-anchor="middle" x="1021.44" y="-17.48" font-family="Arial" font-size="14.00">Firebase Auth / Firestore</text>
+</g>
+<g id="edge7" class="edge">
+<title>vm&#45;&gt;firebase</title>
+<path fill="none" stroke="#4d6386" d="M342.96,-12.62C374.27,-7.73 415.5,-2.68 452.28,-2.68 452.28,-2.68 452.28,-2.68 798.81,-2.68 840.2,-2.68 885.78,-6.01 924.78,-9.88"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="924.32,-13.35 934.63,-10.88 925.03,-6.38 924.32,-13.35"/>
+<text xml:space="preserve" text-anchor="middle" x="611.54" y="-5.68" font-family="Arial" font-size="10.00">konto</text>
+</g>
+<g id="node4" class="node">
+<title>room</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M647.21,-87.68C647.21,-87.68 575.86,-87.68 575.86,-87.68 569.86,-87.68 563.86,-81.68 563.86,-75.68 563.86,-75.68 563.86,-63.68 563.86,-63.68 563.86,-57.68 569.86,-51.68 575.86,-51.68 575.86,-51.68 647.21,-51.68 647.21,-51.68 653.21,-51.68 659.21,-57.68 659.21,-63.68 659.21,-63.68 659.21,-75.68 659.21,-75.68 659.21,-81.68 653.21,-87.68 647.21,-87.68"/>
+<text xml:space="preserve" text-anchor="middle" x="611.54" y="-65.48" font-family="Arial" font-size="14.00">Room / DAO</text>
+</g>
+<g id="edge4" class="edge">
+<title>repo&#45;&gt;room</title>
+<path fill="none" stroke="#4d6386" d="M530.47,-69.68C537.82,-69.68 545.2,-69.68 552.33,-69.68"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="530.7,-66.18 520.7,-69.68 530.7,-73.18 530.7,-66.18"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="552.18,-73.18 562.18,-69.68 552.18,-66.18 552.18,-73.18"/>
+</g>
+<g id="node5" class="node">
+<title>sync</title>
+<path fill="#e8eef9" stroke="#4d6386" d="M879.41,-87.68C879.41,-87.68 716.21,-87.68 716.21,-87.68 710.21,-87.68 704.21,-81.68 704.21,-75.68 704.21,-75.68 704.21,-63.68 704.21,-63.68 704.21,-57.68 710.21,-51.68 716.21,-51.68 716.21,-51.68 879.41,-51.68 879.41,-51.68 885.41,-51.68 891.41,-57.68 891.41,-63.68 891.41,-63.68 891.41,-75.68 891.41,-75.68 891.41,-81.68 885.41,-87.68 879.41,-87.68"/>
+<text xml:space="preserve" text-anchor="middle" x="797.81" y="-65.48" font-family="Arial" font-size="14.00">SyncEngine / kolejka Room</text>
+</g>
+<g id="edge5" class="edge">
+<title>room&#45;&gt;sync</title>
+<path fill="none" stroke="#4d6386" d="M670.73,-69.68C677.78,-69.68 685.14,-69.68 692.61,-69.68"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="671.03,-66.18 661.03,-69.68 671.03,-73.18 671.03,-66.18"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="692.49,-73.18 702.49,-69.68 692.49,-66.18 692.49,-73.18"/>
+</g>
+<g id="edge6" class="edge">
+<title>sync&#45;&gt;firebase</title>
+<path fill="none" stroke="#4d6386" d="M895.08,-48.83C905.03,-46.67 915.14,-44.48 925.08,-42.33"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="894.7,-45.33 885.66,-50.87 896.18,-52.17 894.7,-45.33"/>
+<polygon fill="#4d6386" stroke="#4d6386" points="925.7,-45.78 934.73,-40.24 924.22,-38.93 925.7,-45.78"/>
+</g>
+</g>
+</svg>

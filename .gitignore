@@ -8,3 +8,10 @@ captures/
 app/google-services.json
 .firebase/
 firebase-debug.log
+/release/*.apk
+/firestore-debug.log
+/hs_err_pid*.log
+/replay_pid*.log
+*.jks
+*.keystore
+/keystore.properties
